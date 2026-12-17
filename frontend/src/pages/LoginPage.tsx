@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { errorMessage } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
@@ -79,9 +79,36 @@ function BannerArt() {
   );
 }
 
+const ART_HEIGHT = 256; // BannerArt is drawn in a 256px-tall box
+
+/** Shrinks the illustration to the free height between the headline and the feature cards. */
+function FitArt() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setScale(Math.min(1, el.clientHeight / ART_HEIGHT));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden my-5">
+      {/* Below ~45% size the cards become too small to read, so the space is simply left calm. */}
+      {scale >= 0.45 && (
+        <div className="w-full shrink-0 transition-transform duration-300" style={{ height: ART_HEIGHT, transform: `scale(${scale})` }}>
+          <BannerArt />
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Banner() {
   return (
-    <aside className="relative hidden overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-800 p-10 text-white lg:flex lg:w-[52%] lg:flex-col xl:p-14">
+    <aside className="relative hidden h-full overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-800 p-10 text-white lg:flex lg:w-[52%] lg:flex-col xl:px-14 [@media(max-height:720px)]:py-7">
       {/* soft glowing blobs */}
       <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 animate-float-slow rounded-full bg-sky-500/30 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] animate-float rounded-full bg-fuchsia-500/30 blur-3xl" />
@@ -91,25 +118,25 @@ function Banner() {
       <div className="relative">
         <Logo light />
       </div>
-      <div className="relative mt-12 max-w-lg animate-fade-in-up">
-        <h2 className="text-4xl leading-tight font-bold tracking-tight xl:text-5xl">
+      <div className="relative mt-10 max-w-lg animate-fade-in-up [@media(max-height:720px)]:mt-6">
+        <h2 className="text-4xl leading-tight font-bold tracking-tight xl:text-5xl [@media(max-height:720px)]:text-3xl">
           Every contract,
           <br />
           <span className="bg-gradient-to-r from-sky-300 via-violet-200 to-fuchsia-300 bg-clip-text text-transparent">under control.</span>
         </h2>
-        <p className="mt-4 text-base text-violet-100/80">One place for every agreement, its approvals and the dates that matter.</p>
+        <p className="mt-4 text-base text-violet-100/80 [@media(max-height:720px)]:mt-2 [@media(max-height:720px)]:text-sm">One place for every agreement, its approvals and the dates that matter.</p>
       </div>
-      <div className="relative my-auto py-8">
-        <BannerArt />
-      </div>
-      <ul className="relative grid gap-4 xl:grid-cols-3">
+      {/* Takes only the space that is left, scaling the illustration down so the page never scrolls. */}
+      <FitArt />
+      
+      <ul className="relative mt-auto grid grid-cols-3 gap-3 xl:gap-4">
         {FEATURES.map((f, i) => (
-          <li key={f.title} className="animate-fade-in-up rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm" style={{ animationDelay: `${150 + i * 100}ms` }}>
+          <li key={f.title} className="animate-fade-in-up rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-sm xl:p-4" style={{ animationDelay: `${150 + i * 100}ms` }}>
             <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 text-sky-300" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               {f.icon}
             </svg>
             <p className="mt-2 text-sm font-semibold">{f.title}</p>
-            <p className="mt-1 text-xs text-violet-100/70">{f.text}</p>
+            <p className="mt-1 hidden text-xs text-violet-100/70 xl:block [@media(max-height:760px)]:hidden">{f.text}</p>
           </li>
         ))}
       </ul>
@@ -167,27 +194,27 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="flex h-dvh overflow-hidden bg-white">
       <Banner />
 
-      <main className="relative flex flex-1 flex-col">
+      <main className="relative flex min-h-0 flex-1 flex-col">
         {/* Phones and tablets: a compact version of the banner */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-800 px-6 pt-8 pb-16 text-white lg:hidden">
+        <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900 to-fuchsia-800 px-6 pt-6 pb-14 text-white lg:hidden [@media(max-height:700px)]:pt-4 [@media(max-height:700px)]:pb-12">
           <div aria-hidden className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 animate-float-slow rounded-full bg-fuchsia-500/30 blur-3xl" />
           <Logo light />
-          <h2 className="relative mt-6 text-2xl font-bold tracking-tight">
+          <h2 className="relative mt-4 text-2xl font-bold tracking-tight [@media(max-height:700px)]:mt-3 [@media(max-height:700px)]:text-xl">
             Every contract, <span className="bg-gradient-to-r from-sky-300 to-fuchsia-300 bg-clip-text text-transparent">under control.</span>
           </h2>
         </div>
 
-        <div className="flex flex-1 items-start justify-center px-6 lg:items-center">
-          <div key={mfaToken ? 'mfa' : 'password'} className="-mt-10 w-full max-w-sm animate-fade-in-up rounded-2xl bg-white p-8 shadow-xl ring-1 shadow-slate-900/5 ring-slate-200 lg:mt-0 lg:p-0 lg:shadow-none lg:ring-0">
+        <div className="flex min-h-0 flex-1 items-start justify-center px-5 lg:items-center lg:px-6">
+          <div key={mfaToken ? 'mfa' : 'password'} className="-mt-9 w-full max-w-sm animate-fade-in-up rounded-2xl bg-white p-6 shadow-xl ring-1 shadow-slate-900/5 ring-slate-200 sm:p-8 lg:mt-0 lg:p-0 lg:shadow-none lg:ring-0">
             {!mfaToken ? (
               <form onSubmit={submitPassword}>
                 <h1 className="text-2xl font-bold tracking-tight text-slate-900">Welcome back</h1>
-                <p className="mt-1 mb-8 text-sm text-slate-500">Sign in to manage your contracts.</p>
+                <p className="mt-1 mb-6 text-sm text-slate-500 lg:mb-8">Sign in to manage your contracts.</p>
                 <ErrorBanner message={error} />
-                <div className="space-y-5">
+                <div className="space-y-4 lg:space-y-5">
                   <Field label="Email" htmlFor="email">
                     <input id="email" type="email" autoComplete="username" required className={inputClass} placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
                   </Field>
@@ -205,7 +232,7 @@ export function LoginPage() {
                     )}
                   </Button>
                 </div>
-                <p className="mt-8 text-center text-xs text-slate-400">Protected by account lockout and optional two-step sign-in.</p>
+                <p className="mt-6 text-center text-xs text-slate-400 lg:mt-8">Protected by account lockout and optional two-step sign-in.</p>
               </form>
             ) : (
               <form onSubmit={submitCode}>
