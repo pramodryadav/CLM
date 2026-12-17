@@ -84,7 +84,7 @@ export function ReportsPage() {
       {query.data && Object.keys(query.data.totals).length > 0 && (
         <div className="mb-6 flex flex-wrap gap-3">
           {Object.entries(query.data.totals).map(([cur, t]) => (
-            <div key={cur} className="rounded-lg border border-slate-200 bg-white px-5 py-3 shadow-sm">
+            <div key={cur} className="surface animate-fade-in-up px-5 py-3">
               <p className="text-xs font-medium uppercase text-slate-500">{cur} total</p>
               <p className="text-xl font-semibold">{formatMoney(t.totalValue, cur)}</p>
               <p className="text-xs text-slate-500">{t.contracts} contract{t.contracts === 1 ? '' : 's'}</p>
@@ -93,7 +93,7 @@ export function ReportsPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (

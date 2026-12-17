@@ -146,7 +146,7 @@ export function PartyDetailPage() {
                   <tr key={c.id}>
                     <td className="py-2 pr-4 font-mono text-xs text-slate-500">{c.referenceNumber}</td>
                     <td className="py-2 pr-4">
-                      <Link className="text-indigo-700 hover:underline" to={`/contracts/${c.id}`}>
+                      <Link className="text-violet-700 hover:underline" to={`/contracts/${c.id}`}>
                         {c.title}
                       </Link>
                     </td>

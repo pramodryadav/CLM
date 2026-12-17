@@ -37,7 +37,7 @@ export function PartiesPage() {
         <input id="party-q" className={inputClass} placeholder="Search by name or registration ID" value={q} onChange={(e) => setQ(e.target.value)} />
       </Card>
       <ErrorBanner message={query.error ? errorMessage(query.error) : null} />
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (
@@ -55,9 +55,9 @@ export function PartiesPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {query.data.items.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50">
+                  <tr key={p.id} className="transition hover:bg-violet-50/50">
                     <td className="px-4 py-3">
-                      <Link to={`/parties/${p.id}`} className="font-medium text-indigo-700 hover:underline">
+                      <Link to={`/parties/${p.id}`} className="font-medium text-violet-700 hover:underline">
                         {p.name}
                       </Link>
                     </td>

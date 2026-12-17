@@ -49,7 +49,7 @@ export function AuditPage() {
         </div>
       </Card>
       <ErrorBanner message={exportError ?? (query.error ? errorMessage(query.error) : null)} />
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (

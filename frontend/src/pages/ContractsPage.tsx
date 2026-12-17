@@ -163,7 +163,7 @@ export function ContractsPage() {
 
       <ErrorBanner message={exportError ?? (query.error ? errorMessage(query.error) : null)} />
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (
@@ -189,14 +189,14 @@ export function ContractsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {query.data.items.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50">
+                  <tr key={c.id} className="transition hover:bg-violet-50/50">
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-500">{c.referenceNumber}</td>
                     <td className="px-4 py-3">
-                      <Link to={`/contracts/${c.id}`} className="font-medium text-indigo-700 hover:underline">
+                      <Link to={`/contracts/${c.id}`} className="font-medium text-violet-700 hover:underline">
                         {c.title}
                       </Link>
                       {c.isRestricted && <span className="ml-2 rounded bg-slate-800 px-1.5 py-0.5 text-xs font-medium text-white">Restricted</span>}
-                      {c.matchedInDocument && <span className="ml-2 rounded bg-indigo-100 px-1.5 py-0.5 text-xs text-indigo-800">Found in document</span>}
+                      {c.matchedInDocument && <span className="ml-2 rounded bg-violet-100 px-1.5 py-0.5 text-xs text-violet-800">Found in document</span>}
                       <div className="mt-1 flex flex-wrap gap-1">
                         <Tag>{c.typeName}</Tag>
                         {c.tags.map((t) => (

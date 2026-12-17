@@ -81,7 +81,7 @@ function RefList({ title, path, cacheKey, withRetention }: { title: string; path
                     {withRetention && (
                       <button
                         type="button"
-                        className="text-indigo-600 hover:underline"
+                        className="text-violet-600 hover:underline"
                         onClick={() => {
                           const v = window.prompt(`Years to keep a finished ${item.name} contract after it ends (leave empty for no rule):`, item.retentionYears ? String(item.retentionYears) : '');
                           if (v === null) return;
@@ -93,10 +93,10 @@ function RefList({ title, path, cacheKey, withRetention }: { title: string; path
                         Retention
                       </button>
                     )}
-                    <button type="button" className="text-indigo-600 hover:underline" onClick={() => setEditing({ id: item.id, name: item.name })}>
+                    <button type="button" className="text-violet-600 hover:underline" onClick={() => setEditing({ id: item.id, name: item.name })}>
                       Rename
                     </button>
-                    <button type="button" className="text-indigo-600 hover:underline" onClick={() => patch.mutate({ id: item.id, body: { isActive: !item.isActive } })}>
+                    <button type="button" className="text-violet-600 hover:underline" onClick={() => patch.mutate({ id: item.id, body: { isActive: !item.isActive } })}>
                       {item.isActive ? 'Deactivate' : 'Reactivate'}
                     </button>
                   </span>

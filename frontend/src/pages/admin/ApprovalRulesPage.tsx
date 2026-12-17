@@ -37,7 +37,7 @@ export function ApprovalRulesPage() {
         <div className="space-y-3">
           {data?.length === 0 && <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">No rules yet. Contracts use the default Legal review.</p>}
           {data?.map((r) => (
-            <div key={r.id} className={`rounded-lg border bg-white p-4 shadow-sm ${r.isActive ? 'border-slate-200' : 'border-slate-200 opacity-60'}`}>
+            <div key={r.id} className={`surface animate-fade-in-up p-4 ${r.isActive ? 'border-slate-200' : 'border-slate-200 opacity-60'}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="font-medium">
@@ -48,7 +48,7 @@ export function ApprovalRulesPage() {
                   </p>
                 </div>
                 <div className="flex gap-3 text-sm">
-                  <button type="button" className="text-indigo-600 hover:underline" onClick={() => setEditing(r)}>
+                  <button type="button" className="text-violet-600 hover:underline" onClick={() => setEditing(r)}>
                     Edit
                   </button>
                   <button

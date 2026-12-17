@@ -125,7 +125,7 @@ export function LinksPanel({ contract }: { contract: ContractDetail }) {
             <li key={l.linkId} className="flex items-center justify-between gap-3 py-2">
               <div className="min-w-0">
                 <p className="text-xs text-slate-500">{LINK_LABELS[l.direction][l.type]}</p>
-                <Link to={`/contracts/${l.contractId}`} className="font-medium text-indigo-700 hover:underline">
+                <Link to={`/contracts/${l.contractId}`} className="font-medium text-violet-700 hover:underline">
                   {l.title}
                 </Link>{' '}
                 <span className="font-mono text-xs text-slate-400">{l.referenceNumber}</span> <StatusBadge status={l.status} />
@@ -207,7 +207,7 @@ function AddLinkDialog({ contract, onClose, onDone }: { contract: ContractDetail
           .filter((c) => c.id !== contract.id)
           .map((c) => (
             <li key={c.id}>
-              <button type="button" className={`flex w-full items-center justify-between px-3 py-2 text-left hover:bg-slate-50 ${target?.id === c.id ? 'bg-indigo-50' : ''}`} onClick={() => setTarget(c)}>
+              <button type="button" className={`flex w-full items-center justify-between px-3 py-2 text-left hover:bg-slate-50 ${target?.id === c.id ? 'bg-violet-50' : ''}`} onClick={() => setTarget(c)}>
                 <span>
                   {c.title} <span className="font-mono text-xs text-slate-400">{c.referenceNumber}</span>
                 </span>

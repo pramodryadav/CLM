@@ -41,7 +41,7 @@ function RowsTable({ rows }: { rows: ImportRow[] }) {
                 <td className="px-3 py-2">
                   <span className={`rounded-full px-2 py-0.5 text-xs ${rowStyle[r.status]}`}>{rowLabel[r.status]}</span>
                 </td>
-                <td className="px-3 py-2">{r.contractId ? <Link className="text-indigo-700 hover:underline" to={`/contracts/${r.contractId}`}>{r.title}</Link> : r.title || '—'}</td>
+                <td className="px-3 py-2">{r.contractId ? <Link className="text-violet-700 hover:underline" to={`/contracts/${r.contractId}`}>{r.title}</Link> : r.title || '—'}</td>
                 <td className="px-3 py-2">
                   {r.counterparty || '—'}
                   {r.partyAction === 'create' && <span className="ml-1 text-xs text-amber-700">(new)</span>}
@@ -142,14 +142,14 @@ export function ImportPage() {
           <div className="space-y-2 text-sm text-slate-600 lg:col-span-3">
             <p>
               Fill in the{' '}
-              <button type="button" className="text-indigo-600 hover:underline" onClick={() => api.download('/imports/template.csv', 'contract-import-template.csv').catch((e) => setError(errorMessage(e)))}>
+              <button type="button" className="text-violet-600 hover:underline" onClick={() => api.download('/imports/template.csv', 'contract-import-template.csv').catch((e) => setError(errorMessage(e)))}>
                 CSV template
               </button>{' '}
               (one row per contract, columns marked * are required, dates as YYYY-MM-DD). To attach documents, put the files in a ZIP and give each row the file name in the <code>file_name</code> column. Up to 5,000 rows per import.
             </p>
           </div>
           <Field label="Contract list (.csv)" htmlFor="imp-csv">
-            <input id="imp-csv" ref={csvRef} type="file" accept=".csv,text/csv" required onChange={reset} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-white" />
+            <input id="imp-csv" ref={csvRef} type="file" accept=".csv,text/csv" required onChange={reset} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-2 file:text-white" />
           </Field>
           <Field label="Documents (.zip, optional)" htmlFor="imp-zip">
             <input id="imp-zip" ref={zipRef} type="file" accept=".zip,application/zip" onChange={reset} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-slate-600 file:px-3 file:py-2 file:text-white" />
@@ -230,7 +230,7 @@ export function ImportPage() {
                 <span>
                   <strong>{j.fileName}</strong> · {j.importedRows}/{j.totalRows} imported{j.filesAttached ? `, ${j.filesAttached} files` : ''} · {j.createdByName} · {formatDateTime(j.createdAt)}
                 </span>
-                <button type="button" className="text-xs text-indigo-600 hover:underline" onClick={() => api.download(`/imports/${j.id}/report.csv`, `import-${j.id}-report.csv`).catch((e) => setError(errorMessage(e)))}>
+                <button type="button" className="text-xs text-violet-600 hover:underline" onClick={() => api.download(`/imports/${j.id}/report.csv`, `import-${j.id}-report.csv`).catch((e) => setError(errorMessage(e)))}>
                   Report
                 </button>
               </li>

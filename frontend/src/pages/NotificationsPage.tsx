@@ -46,7 +46,7 @@ export function NotificationsPage() {
         }
       />
       <ErrorBanner message={query.error ? errorMessage(query.error) : null} />
-      <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (
@@ -56,8 +56,8 @@ export function NotificationsPage() {
             <ul className="divide-y divide-slate-100">
               {query.data.items.map((n) => (
                 <li key={n.id}>
-                  <button type="button" onClick={() => open(n)} className={`flex w-full items-start gap-3 px-5 py-4 text-left hover:bg-slate-50 ${n.readAt ? '' : 'bg-indigo-50/40'}`}>
-                    <span aria-hidden className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.readAt ? 'bg-transparent' : 'bg-indigo-600'}`} />
+                  <button type="button" onClick={() => open(n)} className={`flex w-full items-start gap-3 px-5 py-4 text-left hover:bg-slate-50 ${n.readAt ? '' : 'bg-violet-50/40'}`}>
+                    <span aria-hidden className={`mt-2 h-2 w-2 shrink-0 rounded-full ${n.readAt ? 'bg-transparent' : 'bg-violet-600'}`} />
                     <span className="min-w-0 flex-1">
                       <span className={`block text-sm ${n.readAt ? 'text-slate-700' : 'font-semibold text-slate-900'}`}>{n.title}</span>
                       {n.body && <span className="mt-1 block whitespace-pre-wrap text-sm text-slate-600">{n.body}</span>}

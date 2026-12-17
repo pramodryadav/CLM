@@ -131,7 +131,7 @@ export function ContractDetailPage() {
                 </span>
               </Item>
               <Item label="Counterparty">
-                <Link className="text-indigo-700 hover:underline" to={`/parties/${c.partyId}`}>
+                <Link className="text-violet-700 hover:underline" to={`/parties/${c.partyId}`}>
                   {c.partyName}
                 </Link>
               </Item>
@@ -193,11 +193,11 @@ export function ContractDetailPage() {
                               <TextStatus status={v.textStatus} />
                             </div>
                             <div className="flex gap-3 text-xs">
-                              <button type="button" className="text-indigo-600 hover:underline" onClick={() => download(v)}>
+                              <button type="button" className="text-violet-600 hover:underline" onClick={() => download(v)}>
                                 Download
                               </button>
                               {perms.canMarkExecuted && (
-                                <button type="button" className="text-indigo-600 hover:underline" disabled={markExecuted.isPending} onClick={() => markExecuted.mutate({ versionId: v.id, on: !v.isExecuted })}>
+                                <button type="button" className="text-violet-600 hover:underline" disabled={markExecuted.isPending} onClick={() => markExecuted.mutate({ versionId: v.id, on: !v.isExecuted })}>
                                   {v.isExecuted ? 'Unmark executed' : 'Mark executed'}
                                 </button>
                               )}
@@ -256,7 +256,7 @@ function UploadForm({ contract, onDone, onError }: { contract: ContractDetail; o
   return (
     <form onSubmit={submit} className="space-y-3 rounded-md bg-slate-50 p-3">
       <Field label="File (PDF, DOC, DOCX)" htmlFor="file">
-        <input id="file" ref={fileRef} type="file" required accept=".pdf,.doc,.docx" className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-500" />
+        <input id="file" ref={fileRef} type="file" required accept=".pdf,.doc,.docx" className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-brand file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-violet-500" />
       </Field>
       <Field label="Upload as" htmlFor="target">
         <select id="target" className={inputClass} value={target} onChange={(e) => setTarget(e.target.value)}>

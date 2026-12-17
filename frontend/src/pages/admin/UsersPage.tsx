@@ -23,7 +23,7 @@ export function UsersPage() {
     <>
       <PageHeader title="Users" subtitle="Accounts and roles" actions={<Button onClick={() => setDialog({ mode: 'create' })}>New user</Button>} />
       <ErrorBanner message={error ? errorMessage(error) : null} />
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {isLoading ? (
           <Spinner />
         ) : (
@@ -54,7 +54,7 @@ export function UsersPage() {
                   <td className="px-4 py-3">{u.mfaEnabledAt ? 'On' : <span className="text-slate-400">Off</span>}</td>
                   <td className="px-4 py-3">{formatDateTime(u.lastLoginAt)}</td>
                   <td className="px-4 py-3 text-right">
-                    <button type="button" className="text-indigo-600 hover:underline" onClick={() => setDialog({ mode: 'edit', user: u })}>
+                    <button type="button" className="text-violet-600 hover:underline" onClick={() => setDialog({ mode: 'edit', user: u })}>
                       Edit
                     </button>
                   </td>

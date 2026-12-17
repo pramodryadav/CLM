@@ -2,16 +2,21 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { api, errorMessage } from '../api/client';
 import { STATUS_LABELS, type ContractStatus, type DashboardData } from '../api/types';
-import { Card, EmptyState, ErrorBanner, formatDate, formatDateTime, formatMoney, PageHeader, Spinner, StatusBadge } from '../components/ui';
+import { Card, EmptyState, ErrorBanner, formatDate, formatDateTime, formatMoney, PageHeader, Spinner, STATUS_ACCENT, StatusBadge } from '../components/ui';
 
 const addDays = (date: string, n: number) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
-function Stat({ label, value, to, tone = 'slate' }: { label: string; value: number; to: string; tone?: 'slate' | 'red' | 'amber' }) {
-  const color = tone === 'red' && value > 0 ? 'text-red-600' : tone === 'amber' && value > 0 ? 'text-amber-600' : 'text-slate-900';
+function Stat({ status, value, index }: { status: ContractStatus; value: number; index: number }) {
   return (
-    <Link to={to} className="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className={`mt-1 text-2xl font-semibold ${color}`}>{value}</p>
+    <Link
+      to={`/contracts?status=${status}`}
+      className="surface group relative block animate-fade-in-up overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/10"
+      style={{ animationDelay: `${index * 50}ms` }}
+    >
+      <span aria-hidden className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${STATUS_ACCENT[status]}`} />
+      <span aria-hidden className={`absolute -right-6 -bottom-6 h-16 w-16 rounded-full bg-gradient-to-br opacity-10 transition duration-300 group-hover:scale-150 group-hover:opacity-20 ${STATUS_ACCENT[status]}`} />
+      <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{STATUS_LABELS[status]}</p>
+      <p className="mt-1 text-3xl font-bold tracking-tight text-slate-900 tabular-nums">{value}</p>
     </Link>
   );
 }
@@ -29,8 +34,8 @@ export function DashboardPage() {
       <PageHeader title="Dashboard" subtitle={`Today is ${formatDate(today)} (${data.timezone})`} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        {statuses.map((s) => (
-          <Stat key={s} label={STATUS_LABELS[s]} value={data.statusCounts[s] ?? 0} to={`/contracts?status=${s}`} />
+        {statuses.map((s, i) => (
+          <Stat key={s} status={s} value={data.statusCounts[s] ?? 0} index={i} />
         ))}
       </div>
 
@@ -38,15 +43,15 @@ export function DashboardPage() {
         <Card title="Deadlines coming up">
           <div className="grid grid-cols-3 gap-3">
             {([30, 60, 90] as const).map((d) => (
-              <div key={d} className="space-y-2 rounded-md bg-slate-50 p-3 text-sm">
-                <p className="text-xs font-semibold uppercase text-slate-500">Next {d} days</p>
+              <div key={d} className="space-y-2 rounded-xl bg-gradient-to-br from-violet-50 to-sky-50 p-3 text-sm ring-1 ring-violet-100">
+                <p className="text-xs font-semibold text-violet-700 uppercase">Next {d} days</p>
                 <p>
-                  <Link className="text-indigo-700 hover:underline" to={`/contracts?status=active&noticeFrom=${today}&noticeTo=${addDays(today, d)}`}>
+                  <Link className="text-violet-700 hover:underline" to={`/contracts?status=active&noticeFrom=${today}&noticeTo=${addDays(today, d)}`}>
                     {dc[`notice${d}` as const]} notice deadline{dc[`notice${d}` as const] === 1 ? '' : 's'}
                   </Link>
                 </p>
                 <p>
-                  <Link className="text-indigo-700 hover:underline" to={`/contracts?status=active&endFrom=${today}&endTo=${addDays(today, d)}`}>
+                  <Link className="text-violet-700 hover:underline" to={`/contracts?status=active&endFrom=${today}&endTo=${addDays(today, d)}`}>
                     {dc[`end${d}` as const]} ending
                   </Link>
                 </p>
@@ -66,14 +71,14 @@ export function DashboardPage() {
               {data.deadlines.map((d) => (
                 <li key={`${d.kind}-${d.contractId}`} className="flex items-center justify-between gap-3 py-2">
                   <div className="min-w-0">
-                    <Link to={`/contracts/${d.contractId}`} className="font-medium text-indigo-700 hover:underline">
+                    <Link to={`/contracts/${d.contractId}`} className="font-medium text-violet-700 hover:underline">
                       {d.title}
                     </Link>
                     <p className="text-xs text-slate-500">{d.kind === 'notice' ? 'Notice deadline' : 'Ends'}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p>{formatDate(d.date)}</p>
-                    <p className={`text-xs ${d.daysLeft <= 7 ? 'font-medium text-red-600' : 'text-slate-500'}`}>{d.daysLeft === 0 ? 'today' : `in ${d.daysLeft} day${d.daysLeft === 1 ? '' : 's'}`}</p>
+                    <p className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${d.daysLeft <= 7 ? 'bg-rose-50 text-rose-700' : d.daysLeft <= 30 ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-600'}`}>{d.daysLeft === 0 ? 'today' : `in ${d.daysLeft} day${d.daysLeft === 1 ? '' : 's'}`}</p>
                   </div>
                 </li>
               ))}
@@ -86,7 +91,7 @@ export function DashboardPage() {
             title={`Waiting for your approval (${data.pendingApprovals.count})`}
             actions={
               data.pendingApprovals.count > 0 && (
-                <Link to="/approvals" className="text-xs text-indigo-600 hover:underline">
+                <Link to="/approvals" className="text-xs text-violet-600 hover:underline">
                   See all
                 </Link>
               )
@@ -98,7 +103,7 @@ export function DashboardPage() {
               <ul className="divide-y divide-slate-100 text-sm">
                 {data.pendingApprovals.items.map((i) => (
                   <li key={i.stepId} className="py-2">
-                    <Link to={`/contracts/${i.contractId}`} className="font-medium text-indigo-700 hover:underline">
+                    <Link to={`/contracts/${i.contractId}`} className="font-medium text-violet-700 hover:underline">
                       {i.title}
                     </Link>
                     <p className="text-xs text-slate-500">
@@ -118,7 +123,7 @@ export function DashboardPage() {
                 {data.recent.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 py-2">
                     <div className="min-w-0">
-                      <Link to={`/contracts/${r.id}`} className="font-medium text-indigo-700 hover:underline">
+                      <Link to={`/contracts/${r.id}`} className="font-medium text-violet-700 hover:underline">
                         {r.title}
                       </Link>
                       <p className="text-xs text-slate-500">

@@ -26,7 +26,7 @@ export function TrashPage() {
     <>
       <PageHeader title="Deleted contracts" subtitle="Deleted contracts are kept here and can be restored. Their history stays in the audit log." />
       <ErrorBanner message={error ?? (query.error ? errorMessage(query.error) : null)} />
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto surface animate-fade-in-up">
         {query.isLoading ? (
           <Spinner />
         ) : !query.data?.items.length ? (

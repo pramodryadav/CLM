@@ -16,7 +16,7 @@ export function ApprovalsPage() {
     <>
       <PageHeader title="Approvals" subtitle="Contracts waiting for your decision" />
       <ErrorBanner message={inbox.error ? errorMessage(inbox.error) : null} />
-      <div className="mb-8 overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="mb-8 overflow-x-auto surface animate-fade-in-up">
         {inbox.isLoading ? (
           <Spinner />
         ) : !inbox.data?.length ? (
@@ -37,7 +37,7 @@ export function ApprovalsPage() {
               {inbox.data.map((i) => (
                 <tr key={i.stepId}>
                   <td className="px-4 py-3">
-                    <Link to={`/contracts/${i.contractId}`} className="font-medium text-indigo-700 hover:underline">
+                    <Link to={`/contracts/${i.contractId}`} className="font-medium text-violet-700 hover:underline">
                       {i.title}
                     </Link>
                     <p className="font-mono text-xs text-slate-400">{i.referenceNumber}</p>
@@ -47,7 +47,7 @@ export function ApprovalsPage() {
                   <td className="px-4 py-3">{i.submittedByName}</td>
                   <td className="px-4 py-3">{formatDateTime(i.activatedAt)}</td>
                   <td className="px-4 py-3 text-right">
-                    <Link to={`/contracts/${i.contractId}`} className="text-indigo-600 hover:underline">
+                    <Link to={`/contracts/${i.contractId}`} className="text-violet-600 hover:underline">
                       Review
                     </Link>
                   </td>

@@ -39,7 +39,7 @@ export function PartyPicker({ id, value, onChange, disabled }: Props) {
         <ComboboxOptions className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md border border-slate-200 bg-white py-1 text-sm shadow-lg">
           {data?.items.length === 0 && <div className="px-3 py-2 text-slate-500">No matches</div>}
           {data?.items.map((p) => (
-            <ComboboxOption key={p.id} value={{ id: p.id, name: p.name }} className="cursor-pointer px-3 py-2 data-focus:bg-indigo-50">
+            <ComboboxOption key={p.id} value={{ id: p.id, name: p.name }} className="cursor-pointer px-3 py-2 data-focus:bg-violet-50">
               {p.name}
             </ComboboxOption>
           ))}
