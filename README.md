@@ -69,7 +69,13 @@ Sign in with the seeded admin and change the password under Account. Then set up
 - API rate limiting, origin checks, CSV-injection protection, security headers
 - Backup and restore scripts; production Docker images; performance checked at 50,000 contracts
 
+## Phones and tablets
+
+Below 1024 px wide, the sidebar becomes a menu button in a top bar, and its dot shows when approvals or notifications are waiting. On a contract that is in review, the approval card comes first so approvers can decide without scrolling. Tested at 390×844 (phone size): no page scrolls sideways, and wide tables scroll inside their own box.
+
 ## Known limits
+
+- No formal accessibility (WCAG 2.1 AA) audit yet.
 
 - Scanned PDFs have no text layer and aren't searchable (no OCR). The document list shows "No searchable text".
 - Old `.doc` files are stored and versioned but not indexed for search.

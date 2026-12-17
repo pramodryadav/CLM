@@ -116,8 +116,12 @@ export function ContractDetailPage() {
       <DeadlineBanner c={c} />
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-6 lg:col-span-2">
-          <Card title="Details">
+        <div className="flex flex-col gap-6 lg:col-span-2">
+          {/* On phones and tablets, a contract waiting for a decision shows the approval first. */}
+          <div className={`empty:hidden ${c.status === 'in_review' ? 'order-1 lg:order-2' : 'order-3 lg:order-2'}`}>
+            <ApprovalPanel contractId={c.id} status={c.status} />
+          </div>
+          <Card title="Details" className="order-2 lg:order-1">
             <dl className="grid gap-5 sm:grid-cols-2">
               <Item label="Status">
                 <span className="inline-flex flex-wrap items-center gap-2">
@@ -158,8 +162,9 @@ export function ContractDetailPage() {
             </dl>
           </Card>
 
-          <ApprovalPanel contractId={c.id} status={c.status} />
-          <CommentsPanel contract={c} />
+          <div className="order-4">
+            <CommentsPanel contract={c} />
+          </div>
         </div>
 
         <div className="space-y-6">
