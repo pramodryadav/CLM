@@ -239,16 +239,21 @@ Priority: **M** = Must, **S** = Should, **C** = Could.
 6. A soft-deleted contract can be restored by an administrator.
 7. Backup restore has been tested successfully.
 
-## 14. Open Questions
+## 14. Open Questions (answered with common market practice, 17 Dec 2026)
 
-1. Who are the users and how many (legal, procurement, sales)?
-2. Which contract types are in the first release?
-3. Technology stack and hosting preference (cloud provider, on-premises)?
-4. Compliance and data residency requirements?
-5. Is SSO required at launch?
-6. How many existing contracts need to be migrated, and in what format?
-7. Standard approval chains: who approves what, and at what value thresholds?
-8. Default reminder intervals and who receives them?
+Without answers from the business, each question below uses the approach common in CLM products such as Ironclad, Icertis, Agiloft, DocuSign CLM and ContractSafe. All of the configurable answers can be changed by an administrator in the app without code changes. Items marked **Confirm** still need a decision from the business.
+
+| # | Question | Answer used |
+|---|---|---|
+| 1 | Who are the users and how many? | The six roles in Section 5. The system is sized for 10 to 100 users and tested with 50,000 contracts. **Confirm** the real numbers before choosing a server. |
+| 2 | Which contract types are in the first release? | NDA, MSA, SOW, Vendor, Customer, Employment, Other: the usual starting set. Admins can add or retire types under Settings. |
+| 3 | Technology stack and hosting? | Node.js, MySQL and React, as decided. Most CLM products are cloud-hosted (SaaS), so cloud hosting is recommended, with Docker images provided. **Confirm** the provider and region. |
+| 4 | Compliance and data residency? | GDPR-style controls are in place: role-based access, restricted contracts, an immutable audit log, encryption in transit, retention and legal hold. Host in the region where your data must stay. **Confirm** whether GDPR applies, and whether SOC 2 or ISO 27001 is required. These are certifications of how the organisation operates; software alone can't provide them. |
+| 5 | Is SSO required at launch? | No. Smaller CLM tools start with email and password plus MFA, which is built. Enterprise tools offer SAML/OIDC SSO, which is a later phase here (FR-1.4). |
+| 6 | Existing contracts to migrate? | CSV of contract details plus a ZIP of PDF/DOCX files, the usual migration format. Built as bulk import (up to 5,000 rows per import). |
+| 7 | Approval chains and value thresholds? | A tiered matrix, applied as default rules: **NDA:** Legal only. **Up to 25,000:** Legal. **25,000 to 250,000:** Legal, then Finance (the "Approver" role). **Over 250,000:** Legal, then Finance, then Executive (the "Administrator" role). **Confirm** the thresholds and who is Finance and Executive; named people can replace the roles. Thresholds ignore currency. |
+| 8 | Reminder intervals and recipients? | 90, 60, 30 and 7 days before the notice deadline and before the end date, counting back from the notice deadline as well as the expiry. Reminders go to the business owner, the legal owner and any extra recipients per contract. This matches the common 90/60/30 practice. |
+| – | Retention (FR-10.4) | 7 years after a contract ends, for every type, which covers common limitation periods. **Confirm** with your legal team, especially for employment contracts and your jurisdiction. |
 
 ## 15. Approval
 
