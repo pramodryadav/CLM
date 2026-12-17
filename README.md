@@ -5,6 +5,7 @@ Node.js (Express, TypeScript) API, MySQL 8, React (Vite, Tailwind CSS) UI.
 - Requirements: `docs/BRD.md`
 - Delivery plan: `docs/PLAN.md`
 - Deployment, backups, performance and security: `docs/OPERATIONS.md`
+- Demo walkthrough and demo data: `docs/DEMO.md` (load with `cd backend && npm run demo:seed`)
 
 **Status: all three phases complete.**
 
@@ -37,6 +38,7 @@ Sign in with the seeded admin and change the password under Account. Then set up
 | Command | What it does |
 |---|---|
 | `cd backend && npm test` | API tests (separate `clm_test` database) |
+| `cd backend && npm run demo:seed` | Load demo data into an empty database (see `docs/DEMO.md`) |
 | `cd backend && npm run jobs:run` | Run reminders, expiry, approval chasers, emails and text extraction now |
 | `scripts/backup.sh` | Back up the database and documents |
 | `scripts/restore.sh <file>` | Restore a backup (asks for confirmation) |

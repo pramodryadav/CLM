@@ -12,6 +12,7 @@
     "rollback": "tsx src/db/cli.ts rollback",
     "seed": "tsx src/db/cli.ts seed",
     "jobs:run": "tsx src/jobs/runOnce.ts",
+    "demo:seed": "tsx scripts/demo-data.ts",
     "test": "vitest --run"
   },
   "dependencies": {

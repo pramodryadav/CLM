@@ -8,17 +8,14 @@
  */
 import bcrypt from 'bcryptjs';
 import request from 'supertest';
+import { createApp } from '../src/app';
+import { db } from '../src/db/knex';
+import { migrateLatest } from '../src/db/migrate';
+import { seed } from '../src/db/seed';
 
 async function main() {
   const dbName = process.env.DB_NAME ?? '';
   if (!dbName.endsWith('_perf')) throw new Error('Set DB_NAME to a scratch database ending in _perf');
-  process.env.SCHEDULER_ENABLED = 'false';
-  process.env.API_RATE_LIMIT_PER_MIN = '1000000';
-
-  const { db } = await import('../src/db/knex');
-  const { migrateLatest } = await import('../src/db/migrate');
-  const { seed } = await import('../src/db/seed');
-  const { createApp } = await import('../src/app');
   const total = Number(process.argv[2] ?? 50_000);
 
   await migrateLatest(db);
