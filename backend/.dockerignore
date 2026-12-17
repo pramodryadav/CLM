@@ -1,0 +1,8 @@
+node_modules
+dist
+storage
+tests
+.env
+.env.*
+!.env.example
+*.log
