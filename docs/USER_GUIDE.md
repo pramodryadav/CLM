@@ -158,15 +158,20 @@ You decide on contracts that reach your stage.
 
 If you don't decide within 24 hours, you'll get a reminder. After 72 hours, the administrators are told.
 
+You can also open any contract (except restricted ones), download its documents, comment, see **Reports** and use **Export CSV**. You can't create or edit contracts.
+
+Delegation works the same way for Legal and Admin users, who also approve.
+
 ---
 
 ## 5. Viewer
 
-You can search, open and download contracts, and see reports. You can't change anything. Restricted contracts are not shown to you.
+You can search, open and download contracts, see counterparties and reports. You can't change anything or comment. Restricted contracts are not shown to you, unless Legal has added you to that contract's access list.
 
 - **Find contracts:** use **Contracts** and its search and filters.
 - **Download a document:** open the contract, and in **Documents** click **Download**.
 - **Totals:** use **Reports**.
+- **A list for a spreadsheet:** on **Contracts**, set the filters and click **Export CSV**.
 - If someone adds you as a **reminder recipient**, you'll also get deadline reminders for that contract.
 
 ---
@@ -178,6 +183,7 @@ You have read-only access, plus the full history.
 - **Audit log** lists every sign-in, change, approval, download and export, with who did it and when. Filter by action (for example, `contract.` or `approval.`), entity type or ID, then click **Export CSV**.
 - Entries can't be edited or deleted by anyone.
 - Entries about restricted contracts you can't access are hidden.
+- Everything a Viewer can do (contracts, documents, counterparties, reports, contract export) you can do too. Like a Viewer, you can't change anything or comment.
 
 ---
 
@@ -197,16 +203,40 @@ You manage people and the rules. You can see every contract, including restricte
 
 ### Roles at a glance
 
-| | Requester | Legal | Approver | Viewer | Auditor | Admin |
+This table matches the permission rules in the software.
+
+| What | Requester | Legal | Approver | Viewer | Auditor | Admin |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| See contracts (except restricted) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (all) |
-| Create and edit own drafts, submit | ✓ | ✓ | | | | ✓ |
-| Approve or reject | | ✓ | ✓ | | | ✓ |
-| Sign, terminate, restrict, legal hold | | ✓ | | | | ✓ |
-| Counterparties, import | | ✓ | | | | ✓ |
+| **Seeing** | | | | | | |
+| Dashboard, notifications | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Open, search and filter contracts¹ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ all |
+| Download documents | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| View counterparties and contacts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Reports and **Export CSV** of the contract list | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Audit log (read and export) | | | | | ✓ | ✓ |
+| **Working on contracts** | | | | | | |
+| Create contracts | ✓ | ✓ | | | | ✓ |
+| Edit contracts and upload documents | own² | any | | | | any |
+| Submit for approval, cancel approval | own² | any | | | | any |
 | Comment | ✓ | ✓ | ✓ | | | ✓ |
-| Audit log | | | | | ✓ | ✓ |
-| Users, rules, settings | | | | | | ✓ |
+| Link related contracts, set reminder recipients | own² | any | | | | any |
+| **Approvals** | | | | | | |
+| Approve or reject | | stages for Legal³ | stages for Approvers³ | | | any stage |
+| Delegate my approvals while away | | ✓ | ✓ | | | ✓ |
+| **Legal control** | | | | | | |
+| Mark executed copy, sign, activate, terminate, reopen | | ✓ | | | | ✓ |
+| Transfer ownership | | ✓ | | | | ✓ |
+| Restrict a contract and choose who can see it | | ✓ | | | | ✓ |
+| Legal hold, delete a contract | | ✓ | | | | ✓ |
+| Add and edit counterparties | | ✓ | | | | ✓ |
+| Import contracts | | ✓ | | | | ✓ |
+| **Administration** | | | | | | |
+| Users, approval rules, settings, contract types | | | | | | ✓ |
+| Restore deleted contracts | | | | | | ✓ |
+
+1. Restricted contracts are hidden from everyone except admins and the people allowed in. That means the business owner, the legal owner, whoever created it, and anyone on its access list, whatever their role. So a Viewer added to the access list can see that one contract.
+2. "Own" means contracts where you're the business owner or the creator.
+3. Each approval stage names a role or a person. You can only decide stages assigned to you, or to someone who delegated to you. You can never approve a contract you submitted yourself (an admin can allow this in **Settings**).
 
 ---
 
