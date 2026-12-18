@@ -2,10 +2,12 @@
  * Fills an empty database with realistic demo data, using the app's own API routes in-process, so the
  * status history, approvals, audit log, notifications and emails are exactly what real use produces.
  *
- *   npm run demo:seed
+ *   npm run demo:seed              fails if the database already has contracts
+ *   npm run demo:seed -- --if-empty does nothing (and succeeds) if it already has contracts
  *
- * Refuses to run in production or when contracts already exist (restore a backup to start over).
- * Demo accounts (@clm.local) get a shared demo password; the admin account is not changed.
+ * Refuses to run in production unless DEMO_MODE is on (the Vercel demo loads it during deployment).
+ * Demo accounts (@clm.local) get the shared password DEMO_PASSWORD (default Demo@2026pass); the admin
+ * account is not changed.
  */
 import request from 'supertest';
 import { createApp } from '../src/app';
@@ -20,7 +22,8 @@ import { processPendingTexts } from '../src/modules/documents/textExtraction';
 import { processOutbox } from '../src/modules/notifications/mailer';
 import { makeDocx, makePdf } from '../tests/fixtures';
 
-const DEMO_PASSWORD = 'Demo@2026pass';
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'Demo@2026pass';
+const IF_EMPTY = process.argv.includes('--if-empty');
 
 const PEOPLE = [
   { email: 'legal@clm.local', name: 'Priya Sharma', role: 'legal', title: 'Legal Counsel' },
@@ -34,9 +37,15 @@ const PEOPLE = [
 type Key = 'admin' | 'legal' | 'finance' | 'rahul' | 'emma' | 'sara' | 'omar';
 
 async function main() {
-  if (env.NODE_ENV === 'production') throw new Error('Demo data is not allowed in production.');
+  if (env.NODE_ENV === 'production' && !env.DEMO_MODE) throw new Error('Demo data is not allowed in production.');
+  if (DEMO_PASSWORD.length < 10) throw new Error('DEMO_PASSWORD must be at least 10 characters.');
 
   const [{ n }] = await db('contracts').count({ n: '*' });
+  if (Number(n) > 0 && IF_EMPTY) {
+    console.log(`Demo data skipped: the database already has ${n} contract(s).`);
+    await db.destroy();
+    return;
+  }
   if (Number(n) > 0) {
     throw new Error(`The database already has ${n} contract(s). Demo data only goes into an empty database. Restore a backup first (scripts/restore.sh).`);
   }

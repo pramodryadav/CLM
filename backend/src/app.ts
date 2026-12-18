@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { db } from './db/knex';
+import { cronRouter } from './jobs/cron.routes';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { auditRouter } from './modules/audit/audit.routes';
 import { approvalsRouter } from './modules/approvals/approvals.routes';
@@ -65,6 +66,7 @@ export function createApp() {
   app.use('/api/exports', exportsRouter);
   app.use('/api/reports', reportsRouter);
   app.use('/api/imports', importsRouter);
+  if (env.CRON_SECRET) app.use('/api/cron', cronRouter); // scheduled jobs on hosts without a running scheduler (Vercel)
   app.use('/api', documentsRouter); // /contracts/:id/documents and /document-versions/...
 
   app.use(notFoundHandler);

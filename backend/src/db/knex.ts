@@ -1,5 +1,5 @@
 import knex, { Knex } from 'knex';
-import { env } from '../config/env';
+import { env, onVercel } from '../config/env';
 
 const camel = (s: string) => s.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 
@@ -33,9 +33,13 @@ export const knexConfig: Knex.Config = {
     dateStrings: ['DATE'] as unknown as boolean,
     decimalNumbers: true,
     allowPublicKeyRetrieval: env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL,
-    ...(env.DB_SSL ? { ssl: { rejectUnauthorized: true } } : {}),
+    ...(env.DB_SSL ? { ssl: { rejectUnauthorized: env.DB_SSL_REJECT_UNAUTHORIZED } } : {}),
+    // A free hosted database that has gone to sleep can take several seconds to accept a connection.
+    connectTimeout: onVercel ? 30_000 : 10_000,
   } as Knex.MySql2ConnectionConfig,
-  pool: { min: 0, max: 10 },
+  // On Vercel, idle connections are closed quickly, so a database that went to sleep in between never
+  // hands out a dead connection.
+  pool: onVercel ? { min: 0, max: env.DB_POOL_MAX, idleTimeoutMillis: 10_000, reapIntervalMillis: 2_000 } : { min: 0, max: env.DB_POOL_MAX },
   // Rows are returned in camelCase so the API and the code use one naming style.
   postProcessResponse: (result: unknown) => {
     if (Array.isArray(result)) return result.map((r) => (isRow(r) ? camelKeys(r) : r));

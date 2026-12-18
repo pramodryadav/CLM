@@ -4,7 +4,8 @@ Node.js (Express, TypeScript) API, MySQL 8, React (Vite, Tailwind CSS) UI.
 
 - Requirements: `docs/BRD.md`
 - Delivery plan: `docs/PLAN.md`
-- Deployment, backups, performance and security: `docs/OPERATIONS.md`
+- Free demo deployment on Vercel + Railway: `docs/DEPLOY_VERCEL.md`
+- Server deployment, backups, performance and security: `docs/OPERATIONS.md`
 - How to use the app, by role: `docs/USER_GUIDE.md`
 - Demo walkthrough and demo data: `docs/DEMO.md` (load with `cd backend && npm run demo:seed`)
 

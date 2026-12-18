@@ -1,0 +1,8 @@
+{
+  "name": "clm-mvp",
+  "private": true,
+  "description": "Workspace root. The app lives in backend/ and frontend/; this file only pins the Node.js version for Vercel (see vercel.json).",
+  "engines": {
+    "node": "22.x"
+  }
+}

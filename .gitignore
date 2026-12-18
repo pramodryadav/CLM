@@ -6,3 +6,8 @@ backend/storage/
 .DS_Store
 .env.production
 backups/
+
+# Vercel: local build output and settings, and deployment secrets
+.vercel/
+.env.vercel
+.env.railway

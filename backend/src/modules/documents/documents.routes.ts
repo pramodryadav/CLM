@@ -13,7 +13,7 @@ import { storage } from '../../storage/storage';
 import { auditFor, writeAudit } from '../audit/audit.service';
 import { getVisibleContract } from '../contracts/visibility';
 import { validateFile } from './fileValidation';
-import { extractInBackground } from './textExtraction';
+import { extractAfterUpload } from './textExtraction';
 
 export const documentsRouter = Router();
 documentsRouter.use(authenticate);
@@ -77,8 +77,9 @@ documentsRouter.post(
     const sha256 = crypto.createHash('sha256').update(req.file.buffer).digest('hex');
     const key = await storage.save(req.file.buffer);
 
+    let result: { documentId: number | undefined; versionId: number; versionNumber: number };
     try {
-      const result = await db.transaction(async (trx) => {
+      result = await db.transaction(async (trx) => {
         let documentId = fields.documentId;
         let documentName: string;
         if (documentId) {
@@ -117,12 +118,12 @@ documentsRouter.post(
         );
         return { documentId, versionId, versionNumber };
       });
-      extractInBackground(result.versionId);
-      res.status(201).json(result);
     } catch (e) {
       await storage.remove(key); // do not leave an orphan file when the database write fails
       throw e;
     }
+    await extractAfterUpload(result.versionId);
+    res.status(201).json(result);
   },
 );
 

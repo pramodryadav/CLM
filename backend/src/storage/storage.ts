@@ -2,8 +2,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import type { Readable } from 'node:stream';
+import { Readable } from 'node:stream';
 import { env } from '../config/env';
+import { db } from '../db/knex';
 
 /** All file access goes through this interface so an S3 adapter can replace local disk later. */
 export interface FileStorage {
@@ -43,4 +44,31 @@ export class LocalStorage implements FileStorage {
   }
 }
 
-export const storage: FileStorage = new LocalStorage(env.STORAGE_DIR);
+/**
+ * Keeps file contents in the database (table file_blobs). For hosts without a lasting disk, such as
+ * Vercel. Suited to a demo with small files; use disk or object storage for real volumes.
+ */
+export class DatabaseStorage implements FileStorage {
+  async save(buffer: Buffer): Promise<string> {
+    const key = `db/${crypto.randomUUID()}`;
+    await db('file_blobs').insert({ storage_key: key, data: buffer, size_bytes: buffer.length });
+    return key;
+  }
+
+  open(key: string): Readable {
+    // The row is read when the stream starts; a missing file surfaces as a stream error, like a missing file on disk.
+    return Readable.from(
+      (async function* () {
+        const row = await db('file_blobs').where({ storage_key: key }).first('data');
+        if (!row) throw Object.assign(new Error(`No stored file for key ${key}`), { code: 'ENOENT' });
+        yield row.data as Buffer;
+      })(),
+    );
+  }
+
+  async remove(key: string): Promise<void> {
+    await db('file_blobs').where({ storage_key: key }).delete();
+  }
+}
+
+export const storage: FileStorage = env.STORAGE_DRIVER === 'database' ? new DatabaseStorage() : new LocalStorage(env.STORAGE_DIR);

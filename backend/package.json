@@ -13,9 +13,11 @@
     "seed": "tsx src/db/cli.ts seed",
     "jobs:run": "tsx src/jobs/runOnce.ts",
     "demo:seed": "tsx scripts/demo-data.ts",
+    "vercel-build": "tsx src/db/cli.ts migrate && tsx src/db/cli.ts seed && tsx scripts/demo-data.ts --if-empty",
     "test": "vitest --run"
   },
   "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
     "adm-zip": "^0.6.1",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",

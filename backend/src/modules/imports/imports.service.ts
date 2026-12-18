@@ -11,7 +11,7 @@ import { storage } from '../../storage/storage';
 import { writeAudit } from '../audit/audit.service';
 import { createContractSchema, datesInOrder } from '../contracts/contracts.schemas';
 import { validateFile } from '../documents/fileValidation';
-import { extractInBackground } from '../documents/textExtraction';
+import { extractAfterUpload } from '../documents/textExtraction';
 import { normalizeName } from '../parties/parties.routes';
 
 export const MAX_ROWS = 5000;
@@ -412,7 +412,7 @@ export async function runImport(input: ImportInput, importer: Importer, fileName
 
       if (contractId.versionId) {
         filesAttached++;
-        extractInBackground(contractId.versionId);
+        await extractAfterUpload(contractId.versionId);
       }
       r.result.status = 'imported';
       r.result.contractId = contractId.id;

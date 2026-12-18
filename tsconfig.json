@@ -1,0 +1,13 @@
+{
+  "//": "Used by Vercel to compile the API function (api/index.ts and the backend code it imports). Local development uses backend/tsconfig.json and frontend/tsconfig.json.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "node16",
+    "moduleResolution": "node16",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true
+  },
+  "include": ["api", "backend/src/types"]
+}

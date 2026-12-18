@@ -87,7 +87,15 @@ async function request(path: string, opts: Options = {}): Promise<Response> {
     } catch {
       /* non-JSON error body */
     }
-    throw new ApiError(res.status, payload.error?.code ?? 'ERROR', payload.error?.message ?? res.statusText, payload.error?.details);
+    // Some errors come from the hosting platform rather than the API (for example Vercel rejecting a
+    // request over 4.5 MB), so they have no JSON body. Always give a readable message.
+    const fallback =
+      res.status === 413
+        ? 'The file is too large for this server. Try a smaller file.'
+        : res.status >= 500
+          ? 'The server could not complete the request. Try again in a moment.'
+          : res.statusText || `Request failed (${res.status})`;
+    throw new ApiError(res.status, payload.error?.code ?? 'ERROR', payload.error?.message || fallback, payload.error?.details);
   }
   return res;
 }
