@@ -13,6 +13,11 @@ fs.writeFileSync(
   makePdf('Wayne Logistics Warehouse Lease. Executed copy signed by Northstar Inc. and Wayne Logistics. Lease of 2,000 square metres in Phoenix. Rent review every two years. Break clause after twelve months. Repairing obligations on the tenant.'),
 );
 
+fs.writeFileSync(
+  path.join(out, 'stark-maintenance-draft.pdf'),
+  makePdf('Stark Industries Turbine Maintenance Services. Draft for review. Quarterly turbine maintenance at the Northstar plant. Response time of four hours for breakdowns. Service credits if uptime falls below 99 percent. Either party may terminate with 60 days notice.'),
+);
+
 const zip = new AdmZip();
 zip.addFile('piedpiper-licence.pdf', makePdf('Pied Piper compression licence. Middle out compression for the media archive. Perpetual licence with annual maintenance. Escrow of source code. Limitation of liability.'));
 zip.addFile('globex-training.docx', makeDocx('Globex Training Services. Onboarding training for 40 Globex staff. Two days on site. Cancellation fee within ten days.'));
